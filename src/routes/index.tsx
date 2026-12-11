@@ -9,9 +9,10 @@ import { PlaceholderImage } from "@/components/placeholder-image";
 import { ContentVisualCase } from "@/components/content-visual-case";
 import noiseCover from "@/assets/noise/Cover_Noise_visual_design_study.png.asset.json";
 import howIWorkGraphic from "@/assets/how-i-work-typographic.png.asset.json";
+import headshotPortrait from "@/assets/headshot-shadow-corner.png.asset.json";
 import { caseStudies } from "@/lib/case-studies";
 import { supabase } from "@/integrations/supabase/client";
-const portraitUrl = "/home/portrait.svg";
+const portraitUrl = headshotPortrait.url;
 const resumeUrl = "/resumes/Danielle_Bosworth_Resume.pdf";
 
 export const Route = createFileRoute("/")({

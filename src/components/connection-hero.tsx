@@ -34,6 +34,10 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
             alt="Danielle Bosworth"
             className="constraint-portrait-image absolute inset-0 h-full w-full object-cover object-top grayscale"
           />
+          <div
+            aria-hidden
+            className="constraint-portrait-vignette absolute inset-0"
+          />
           <div aria-hidden className="constraint-portrait-rule absolute inset-x-0 top-[38%] h-px bg-teal" />
           <div aria-hidden className="constraint-portrait-rule absolute inset-y-0 left-[28%] w-px bg-background/20" />
         </div>
@@ -76,6 +80,25 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
           transform: scale(1.08) translateX(2%);
           filter: contrast(1.04);
           animation: constraint-portrait-settle 1100ms cubic-bezier(.2,.78,.22,1) 100ms both;
+        }
+
+        .constraint-portrait-vignette {
+          z-index: 1;
+          background:
+            linear-gradient(
+              to right,
+              var(--charcoal) 0%,
+              transparent 26%,
+              transparent 74%,
+              var(--charcoal) 100%
+            ),
+            linear-gradient(
+              to bottom,
+              var(--charcoal) 0%,
+              transparent 22%,
+              transparent 70%,
+              var(--charcoal) 100%
+            );
         }
 
         .constraint-portrait-rule {
@@ -152,8 +175,25 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
             border-bottom: 0;
           }
           .constraint-portrait-image {
-            object-position: 50% 12%;
+            object-position: 50% 30%;
             transform: scale(1.04);
+          }
+          .constraint-portrait-vignette {
+            background:
+              linear-gradient(
+                to right,
+                var(--charcoal) 0%,
+                transparent 20%,
+                transparent 80%,
+                var(--charcoal) 100%
+              ),
+              linear-gradient(
+                to bottom,
+                var(--charcoal) 0%,
+                transparent 14%,
+                transparent 84%,
+                var(--charcoal) 100%
+              );
           }
           .constraint-thesis p:last-child { max-width: 27rem; }
         }
