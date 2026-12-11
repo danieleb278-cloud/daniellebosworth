@@ -122,7 +122,7 @@ function Index() {
 }
 
 function Hero() {
-  return <ConnectionHero portraitUrl={portraitUrl} resumeUrl={resumeUrl} />;
+  return <ConnectionHero resumeUrl={resumeUrl} />;
 }
 
 function Stat({ k, label }: { k: string; label: string }) {
@@ -945,8 +945,12 @@ function About() {
         }}
       />
       <div className="relative mx-auto max-w-[1400px]">
-        <div className="grid grid-cols-12 gap-x-6 gap-y-8 md:gap-x-10 md:gap-y-6">
-          <div className="col-span-12 md:col-span-7 md:row-start-1">
+        <div className="grid grid-cols-12 gap-x-6 gap-y-8 md:gap-x-10">
+          <Reveal className="col-span-12 md:col-span-5 md:col-start-8 md:row-start-1">
+            <h2 id="about-heading" className="text-right font-display text-[clamp(4.5rem,10.5vw,9.5rem)] uppercase leading-[0.82] text-background">About<span className="text-teal">.</span></h2>
+          </Reveal>
+
+          <div className="col-span-12 space-y-6 md:col-span-7 md:row-span-2 md:row-start-1">
             <Reveal>
               <p className="max-w-3xl font-display text-xl leading-relaxed text-background/90 md:text-lg">
                 For a long time, I thought my career was a strange mix of unrelated things. I&rsquo;ve worked in
@@ -955,13 +959,7 @@ function About() {
                 couldn&rsquo;t leave alone.
               </p>
             </Reveal>
-          </div>
 
-          <Reveal className="col-span-12 self-center md:col-span-5 md:col-start-8 md:row-start-1">
-            <h2 id="about-heading" className="text-right font-display text-[clamp(4.5rem,10.5vw,9.5rem)] uppercase leading-[0.82] text-background">About<span className="text-teal">.</span></h2>
-          </Reveal>
-
-          <div className="col-span-12 md:col-span-7">
             <Reveal>
               <div className="space-y-4 text-[17px] leading-loose text-background/75 md:space-y-5 md:text-[15px] md:leading-relaxed">
                 <p>Eventually, I realized I was looking for the connection in the wrong place.</p>
@@ -974,6 +972,18 @@ function About() {
               </div>
             </Reveal>
           </div>
+
+          <Reveal className="col-span-12 md:col-span-5 md:col-start-8 md:row-start-2">
+            <img
+              src={portraitUrl}
+              alt="Danielle Bosworth"
+              width={478}
+              height={594}
+              loading="lazy"
+              decoding="async"
+              className="mx-auto block h-auto w-full max-w-64 md:mr-0 md:max-w-72"
+            />
+          </Reveal>
 
           <div className="col-span-12 md:col-span-10">
             <Reveal delay={120}>
