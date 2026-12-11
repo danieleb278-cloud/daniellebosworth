@@ -29,17 +29,19 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
         </div>
 
         <div className="constraint-portrait relative min-h-[26rem] overflow-hidden md:col-span-4 md:min-h-0">
-          <img
-            src={portraitUrl}
-            alt="Danielle Bosworth"
-            className="constraint-portrait-image absolute inset-0 h-full w-full object-cover object-top grayscale"
-          />
-          <div
-            aria-hidden
-            className="constraint-portrait-vignette absolute inset-0"
-          />
-          <div aria-hidden className="constraint-portrait-rule absolute inset-x-0 top-[38%] h-px bg-teal" />
-          <div aria-hidden className="constraint-portrait-rule absolute inset-y-0 left-[28%] w-px bg-background/20" />
+          <div className="constraint-portrait-plate absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
+            <img
+              src={portraitUrl}
+              alt="Danielle Bosworth"
+              className="constraint-portrait-image h-full w-full object-cover grayscale"
+            />
+            <div
+              aria-hidden
+              className="constraint-portrait-vignette absolute inset-0"
+            />
+            <div aria-hidden className="constraint-portrait-rule absolute inset-x-0 top-[38%] h-px bg-teal" />
+            <div aria-hidden className="constraint-portrait-rule absolute inset-y-0 left-[28%] w-px bg-background/20" />
+          </div>
         </div>
 
         <div className="constraint-actions relative z-20 flex flex-col border-t border-background/20 sm:flex-row md:col-span-12">
@@ -75,9 +77,17 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
           text-wrap: balance;
         }
 
+        .constraint-portrait {
+          container-type: inline-size;
+        }
+
+        .constraint-portrait-plate {
+          aspect-ratio: 478 / 594;
+          height: min(88%, 116.8cqw);
+        }
+
         .constraint-portrait-image {
           opacity: .78;
-          transform: scale(1.08) translateX(2%);
           filter: contrast(1.04);
           animation: constraint-portrait-settle 1100ms cubic-bezier(.2,.78,.22,1) 100ms both;
         }
@@ -88,15 +98,15 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
             linear-gradient(
               to right,
               var(--charcoal) 0%,
-              transparent 26%,
-              transparent 74%,
+              transparent 14%,
+              transparent 86%,
               var(--charcoal) 100%
             ),
             linear-gradient(
               to bottom,
               var(--charcoal) 0%,
-              transparent 22%,
-              transparent 70%,
+              transparent 12%,
+              transparent 78%,
               var(--charcoal) 100%
             );
         }
@@ -140,8 +150,8 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
           to { opacity: 1; transform: translate3d(0, 0, 0); }
         }
         @keyframes constraint-portrait-settle {
-          from { opacity: .35; transform: scale(1.16) translateX(5%); }
-          to { opacity: .78; transform: scale(1.08) translateX(2%); }
+          from { opacity: .35; transform: scale(1.04); }
+          to { opacity: .78; transform: scale(1); }
         }
         @keyframes constraint-rule-reveal {
           from { opacity: 0; transform: scale(0); }
@@ -174,23 +184,22 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
             min-height: 24rem;
             border-bottom: 0;
           }
-          .constraint-portrait-image {
-            object-position: 50% 30%;
-            transform: scale(1.04);
+          .constraint-portrait-plate {
+            height: min(80%, 116.8cqw);
           }
           .constraint-portrait-vignette {
             background:
               linear-gradient(
                 to right,
                 var(--charcoal) 0%,
-                transparent 20%,
-                transparent 80%,
+                transparent 12%,
+                transparent 88%,
                 var(--charcoal) 100%
               ),
               linear-gradient(
                 to bottom,
                 var(--charcoal) 0%,
-                transparent 14%,
+                transparent 10%,
                 transparent 84%,
                 var(--charcoal) 100%
               );
