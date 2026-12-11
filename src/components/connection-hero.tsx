@@ -13,17 +13,14 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
         <div aria-hidden className="constraint-corner constraint-corner-br" />
 
         <div className="constraint-copy relative z-10 flex flex-col border-b border-background/20 p-5 sm:p-8 md:col-span-8 md:border-b-0 md:border-r md:p-10 lg:p-12">
-          <h1 className="constraint-headline font-display text-[clamp(4rem,14vw,7rem)] leading-[0.82] text-background md:text-[clamp(5rem,8.6vw,8.3rem)]">
-            <span className="block">I like a good</span>
-            <span className="block italic text-teal">challenge.</span>
+          <h1 className="constraint-headline font-display text-[clamp(2.2rem,4.4vw,4.5rem)] leading-[1.04] text-background">
+            I take messy data, friction, and ambiguous problems and turn them into{" "}
+            <span className="italic text-teal">products and processes that actually work.</span>
           </h1>
 
-          <div className="constraint-thesis mt-auto grid gap-6 border-t border-background/20 pt-6 md:grid-cols-2 md:gap-10 md:pt-8">
-            <p className="font-display text-2xl leading-tight text-background sm:text-3xl md:text-4xl">
-              The constraints are the design.
-            </p>
+          <div className="constraint-thesis mt-auto border-t border-background/20 pt-6 md:pt-8">
             <p className="max-w-[34rem] text-sm leading-relaxed text-background/72 sm:text-base">
-              Give me the needs, the limitations, the competing priorities, and the goal. That's where I get creative.
+              Digging into customer complaints, market gaps, and operational bottlenecks to find the throughline—then designing practical, AI-powered features and workflows that solve the real problem.
             </p>
           </div>
         </div>
@@ -73,7 +70,7 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
         }
 
         .constraint-headline {
-          max-width: 8.5ch;
+          max-width: 21ch;
           text-wrap: balance;
         }
 
@@ -176,9 +173,9 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
           .constraint-frame { min-height: auto; }
           .constraint-copy { min-height: 30rem; }
           .constraint-headline {
-            max-width: 7ch;
-            font-size: clamp(3.2rem, 13vw, 4.4rem);
-            line-height: 0.98;
+            max-width: 21ch;
+            font-size: clamp(2rem, 6vw, 3.2rem);
+            line-height: 1.04;
           }
           .constraint-portrait {
             min-height: 24rem;
@@ -209,7 +206,7 @@ export function ConnectionHero({ portraitUrl, resumeUrl }: ConnectionHeroProps) 
 
         @media (max-width: 420px) {
           .constraint-copy { min-height: 28rem; padding: 1.25rem; }
-          .constraint-headline { font-size: clamp(3rem, 13vw, 4rem); }
+          .constraint-headline { font-size: clamp(1.9rem, 7.8vw, 2.1rem); }
         }
 
         @media (prefers-reduced-motion: reduce) {
